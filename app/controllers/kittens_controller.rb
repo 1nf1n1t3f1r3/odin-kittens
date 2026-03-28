@@ -12,31 +12,33 @@ class KittensController < ApplicationController
     @kitten = Kitten.new
   end
 
-  def create
-    @kitten = Kitten.new(kitten_params)
+def create
+  @kitten = Kitten.new(kitten_params)
 
-    if @kitten.save
-      redirect_to @kitten
-    else
-      render :new
-    end
+  if @kitten.save
+    redirect_to @kitten, notice: "Kitten successfully created! 🐱"
+  else
+    flash.now[:alert] = "Error! Your kitten is unacceptable 😾"
+    render :new
   end
+end
 
   def edit
   end
 
-  def update
-    if @kitten.update(kitten_params)
-      redirect_to @kitten
-    else
-      render :edit
-    end
+def update
+  if @kitten.update(kitten_params)
+    redirect_to @kitten, notice: "Kitten updated! Still cute? Hopefully."
+  else
+    flash.now[:alert] = "Update failed. This kitten is a mess."
+    render :edit
   end
+end
 
-  def destroy
-    @kitten.destroy
-    redirect_to kittens_path
-  end
+def destroy
+  @kitten.destroy
+  redirect_to kittens_path, notice: "Kitten deleted. You monster. 😿"
+end
 
   private
 
